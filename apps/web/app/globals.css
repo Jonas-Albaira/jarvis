@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ──────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap');
+
+/* ─── Syntax Highlighting (highlight.js atom-one-dark) ───────────────────────── */
+/* Overridden below to match our jarvis theme */
+@import 'highlight.js/styles/atom-one-dark.css';
+
+/* ─── CSS Custom Properties ──────────────────────────────────────────────────── */
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-fira-code: 'Fira Code', 'Consolas', monospace;
+
+  --color-bg: #05050d;
+  --color-bg-secondary: #0a0a16;
+  --color-surface: #0f0f1e;
+  --color-surface-2: #14142a;
+  --color-border: #1e1e3a;
+  --color-accent: #00d4ff;
+  --color-purple: #7b2fff;
+  --color-text: #e8eaf0;
+  --color-text-dim: #8b8da8;
+
+  --scrollbar-thumb: #1e1e3a;
+  --scrollbar-track: #05050d;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-inter);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(0, 212, 255, 0.05),
+      transparent
+    ),
+    radial-gradient(ellipse 50% 30% at 80% 80%, rgba(123, 47, 255, 0.05), transparent),
+    var(--color-bg);
+  min-height: 100dvh;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a50;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(0, 212, 255, 0.25);
+  color: var(--color-text);
+}
+
+/* ─── Utility: Glass ─────────────────────────────────────────────────────────── */
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-md border border-white/[0.08];
+  }
+
+  .glass-hover {
+    @apply hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-200;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2), 0 0 60px rgba(0, 212, 255, 0.08);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(123, 47, 255, 0.2), 0 0 60px rgba(123, 47, 255, 0.08);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-jarvis-accent to-jarvis-purple;
+  }
+
+  .border-gradient {
+    background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+      linear-gradient(135deg, #00d4ff, #7b2fff) border-box;
+    border: 1px solid transparent;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Typing cursor for streaming messages */
+  .typing-cursor::after {
+    content: '▊';
+    @apply text-jarvis-accent animate-pulse ml-0.5;
+  }
+}
+
+/* ─── highlight.js theme overrides — match our dark palette ─────────────────── */
+.hljs {
+  background: transparent !important;
+  color: #c5c7d9;
+  font-family: var(--font-fira-code), 'Consolas', monospace;
+}
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name { color: #7b2fff; }
+.hljs-string, .hljs-attr, .hljs-template-variable { color: #00ff88; }
+.hljs-number, .hljs-literal, .hljs-type { color: #ffb700; }
+.hljs-comment, .hljs-quote { color: #4a4c68; font-style: italic; }
+.hljs-function, .hljs-title { color: #00d4ff; }
+.hljs-variable, .hljs-params { color: #e8eaf0; }
+.hljs-operator, .hljs-punctuation { color: #8b8da8; }
+.hljs-class .hljs-title, .hljs-tag .hljs-name { color: #f0a0ff; }
+
+/* ─── Prose overrides for dark theme ────────────────────────────────────────── */
+.prose {
+  --tw-prose-body: #c5c7d9;
+  --tw-prose-headings: #e8eaf0;
+  --tw-prose-lead: #8b8da8;
+  --tw-prose-links: #00d4ff;
+  --tw-prose-bold: #e8eaf0;
+  --tw-prose-counters: #8b8da8;
+  --tw-prose-bullets: #4a4c68;
+  --tw-prose-hr: #1e1e3a;
+  --tw-prose-quotes: #c5c7d9;
+  --tw-prose-quote-borders: #1e1e3a;
+  --tw-prose-captions: #8b8da8;
+  --tw-prose-code: #00d4ff;
+  --tw-prose-pre-code: #c5c7d9;
+  --tw-prose-pre-bg: #0f0f1e;
+  --tw-prose-th-borders: #1e1e3a;
+  --tw-prose-td-borders: #1e1e3a;
+}
