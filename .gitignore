@@ -7,6 +7,8 @@ node_modules
 dist
 build
 out
+# next distDir when set to a relative tmp path
+apps/web/tmp/
 
 # Turbo
 .turbo
